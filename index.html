@@ -1,0 +1,2104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Love Story</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    html { color-scheme: light only; }
+
+    :root {
+      --cream: #fffaf7;
+      --paper: #fffdf9;
+      --blush: #ffe4ec;
+      --rose-light: #f5c7d4;
+      --rose: #d96f91;
+      --rose-deep: #9f4c69;
+      --wine: #5b3444;
+      --gold: #d4a54e;
+      --white: #ffffff;
+      --shadow: rgba(159, 76, 105, 0.22);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      color: var(--wine);
+      overflow: hidden;
+      forced-color-adjust: none;
+      background:
+        radial-gradient(circle at 10% 18%, rgba(255, 228, 236, .95), transparent 30%),
+        radial-gradient(circle at 90% 15%, rgba(255, 250, 247, .95), transparent 32%),
+        radial-gradient(circle at 50% 100%, rgba(217, 111, 145, .28), transparent 36%),
+        linear-gradient(135deg, #fffaf7, #ffe4ec, #f5c7d4);
+    }
+
+    body.book-opened .cover-screen { display: none; }
+    body:not(.book-opened) .book-stage,
+    body:not(.book-opened) .bottom-controls { display: none; }
+
+    .cover-screen {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      perspective: 1500px;
+      position: relative;
+    }
+
+    .closed-book {
+      width: min(92vw, 520px);
+      height: min(90vh, 700px);
+      border-radius: 26px 46px 46px 26px;
+      background: linear-gradient(145deg, #fffdf9, #fff1f5 58%, #f5c7d4);
+      border: 5px solid rgba(255,255,255,.96);
+      box-shadow: 28px 34px 78px rgba(159,76,105,.28);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      animation: floatBook 3.2s ease-in-out infinite;
+    }
+
+    .closed-book::before {
+      content: '';
+      position: absolute;
+      inset: 18px;
+      border: 2px solid rgba(212,165,78,.68);
+      border-radius: 22px 38px 38px 22px;
+      pointer-events: none;
+    }
+
+    .closed-book::after {
+      content: '';
+      position: absolute;
+      left: 28px;
+      top: 0;
+      width: 34px;
+      height: 100%;
+      background: linear-gradient(90deg, rgba(159,76,105,.18), rgba(255,255,255,.75), transparent);
+      box-shadow: 15px 0 24px rgba(159,76,105,.12);
+      pointer-events: none;
+    }
+
+    .cover-flowers {
+      position: absolute;
+      inset: 0;
+      opacity: .75;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 18% 18%, #f7d6e0 0 12px, transparent 13px),
+        radial-gradient(circle at 82% 20%, #e99ab5 0 9px, transparent 10px),
+        radial-gradient(circle at 20% 82%, #e99ab5 0 10px, transparent 11px),
+        radial-gradient(circle at 84% 78%, #f7d6e0 0 13px, transparent 14px);
+    }
+
+    .cover-content {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      padding: 34px 36px;
+      display: grid;
+      grid-template-rows: auto auto auto auto auto auto;
+      place-items: center;
+      text-align: center;
+      align-content: center;
+      gap: 10px;
+    }
+
+    .cover-kicker,
+    .page-kicker {
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--gold);
+      font-size: .78rem;
+      font-weight: 900;
+    }
+
+    .cover-title {
+      font-family: 'Great Vibes', cursive;
+      color: var(--rose-deep);
+      font-size: clamp(3rem, 8vw, 5.1rem);
+      line-height: .95;
+      margin: 0;
+    }
+
+    .cover-photo {
+      width: 158px;
+      height: 188px;
+      object-fit: cover;
+      border-radius: 22px;
+      padding: 8px;
+      background: white;
+      box-shadow: 0 14px 30px var(--shadow);
+      transform: rotate(-2deg);
+    }
+
+    .cover-names {
+      font-family: 'Playfair Display', serif;
+      color: var(--wine);
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .cover-content h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--rose-deep);
+      font-size: clamp(1.25rem, 3vw, 1.7rem);
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .cover-text {
+      max-width: 350px;
+      font-size: .92rem;
+      color: #7f5365;
+      margin: 0;
+    }
+
+    .open-book-btn,
+    .btn-love {
+      border: none;
+      border-radius: 999px;
+      padding: 11px 26px;
+      background: linear-gradient(135deg, #e99ab5, #c86b85);
+      color: white;
+      font-weight: 800;
+      box-shadow: 0 12px 26px rgba(159,76,105,.24);
+      transition: .25s;
+    }
+
+    .open-book-btn:hover,
+    .btn-love:hover {
+      transform: translateY(-3px);
+      color: white;
+      filter: brightness(1.04);
+    }
+
+    @keyframes floatBook {
+      0%,100% { transform: rotateY(-7deg) rotateX(2deg) translateY(0); }
+      50% { transform: rotateY(-3deg) rotateX(1deg) translateY(-10px); }
+    }
+
+    .cover-screen.opening .closed-book { animation: openCover 1.05s ease forwards; }
+
+    @keyframes openCover {
+      0% { transform: rotateY(-7deg) scale(1); opacity: 1; }
+      65% { transform: rotateY(-82deg) scale(1.04); opacity: .95; }
+      100% { transform: rotateY(-112deg) scale(.92); opacity: 0; }
+    }
+
+    .book-stage {
+      height: calc(100vh - 78px);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1600px;
+    }
+
+    .book-spread {
+      width: min(1240px, 96vw);
+      height: min(740px, calc(100vh - 112px));
+      min-height: 560px;
+      background: linear-gradient(90deg, #fffdf9 0%, #fff8f2 48%, #e4d1bc 50%, #fff8f2 52%, #fffdf9 100%);
+      border: 5px solid rgba(255,255,255,.96);
+      border-radius: 34px;
+      box-shadow: 0 28px 80px rgba(159,76,105,.24);
+      position: relative;
+      padding: 28px;
+      overflow: hidden;
+    }
+
+    .book-spread::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 34px;
+      transform: translateX(-50%);
+      background: radial-gradient(ellipse at center, rgba(112,76,52,.18), rgba(255,255,255,0) 66%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .book-page {
+      display: none;
+      height: 100%;
+      position: relative;
+      z-index: 2;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 6px 8px;
+      animation: pageTurn .55s ease;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(159,76,105,.25) transparent;
+    }
+
+    .book-page.active { display: block; }
+
+    @keyframes pageTurn {
+      from { opacity: 0; transform: rotateY(-8deg) translateX(20px); }
+      to { opacity: 1; transform: rotateY(0) translateX(0); }
+    }
+
+    .spread-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      min-height: 100%;
+      align-items: center;
+    }
+
+    .left-page,
+    .right-page {
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: visible;
+    }
+
+    .page-title {
+      font-family: 'Great Vibes', cursive;
+      color: var(--rose-deep);
+      font-size: clamp(2.5rem, 4.8vw, 4.6rem);
+      line-height: .96;
+      margin: 8px 0 12px;
+    }
+
+    .page-title.center-title { text-align: center; }
+
+    .page-subtitle {
+      color: #7f5365;
+      font-size: .95rem;
+      margin-bottom: 18px;
+    }
+
+    .romantic-card,
+    .note-card,
+    .memory-card,
+    .stat-card,
+    .secret-card,
+    .future-card,
+    .song-card,
+    .chapter-item {
+      background: rgba(255,255,255,.9);
+      border: 2px solid rgba(217,111,145,.18);
+      border-radius: 24px;
+      box-shadow: 0 12px 28px rgba(159,76,105,.13);
+      padding: 18px;
+    }
+
+    .hero-photo,
+    .story-photo,
+    .letter-photo {
+      width: 100%;
+      height: clamp(320px, 58vh, 500px);
+      object-fit: cover;
+      border-radius: 26px;
+      border: 10px solid white;
+      box-shadow: 0 18px 36px rgba(159,76,105,.18);
+    }
+
+    .mini-note {
+      font-size: .95rem;
+      line-height: 1.65;
+      color: #71485a;
+    }
+
+    .chapter-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .chapter-item {
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+      padding: 13px 14px;
+    }
+
+    .chapter-icon { font-size: 1.25rem; line-height: 1; }
+
+    .chapter-item h4,
+    .memory-card h4,
+    .future-card h4,
+    .song-card h4 {
+      color: var(--rose-deep);
+      font-size: .96rem;
+      font-weight: 800;
+      margin: 0 0 3px;
+    }
+
+    .chapter-item p,
+    .memory-card p,
+    .future-card p,
+    .song-card p {
+      color: #755060;
+      margin: 0;
+      font-size: .84rem;
+    }
+
+    .gallery-page-head { text-align: center; margin-bottom: 14px; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      align-content: start;
+    }
+
+    .polaroid {
+      background: white;
+      border-radius: 12px;
+      padding: 8px 8px 12px;
+      box-shadow: 0 10px 22px rgba(159,76,105,.16);
+      transform: rotate(-.8deg);
+      transition: .25s;
+      min-width: 0;
+    }
+
+    .polaroid:nth-child(even) { transform: rotate(.8deg); }
+    .polaroid:hover { transform: translateY(-4px) rotate(0deg); }
+
+    .polaroid img {
+      width: 100%;
+      height: clamp(120px, 18vh, 150px);
+      object-fit: cover;
+      border-radius: 8px;
+      background: #f7d6e0;
+      display: block;
+    }
+
+    .polaroid-caption {
+      text-align: center;
+      margin-top: 8px;
+      color: var(--rose-deep);
+      font-weight: 800;
+      font-size: .76rem;
+      line-height: 1.2;
+    }
+
+    .typewriter-box {
+      min-height: 270px;
+      max-height: 310px;
+      overflow-y: auto;
+      white-space: pre-line;
+      font-size: .94rem;
+      line-height: 1.7;
+      color: #6e4557;
+      padding-right: 6px;
+    }
+
+    .typewriter-cursor::after {
+      content: '|';
+      color: var(--rose-deep);
+      animation: blink .8s infinite;
+      font-weight: 800;
+    }
+
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .song-list,
+    .stats-grid,
+    .future-grid,
+    .coupon-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .song-card {
+      text-align: center;
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .spotify-box {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .spotify-box iframe {
+      width: 100%;
+      height: 520px;
+      min-height: 520px;
+      border-radius: 20px;
+    }
+
+    .stat-card {
+      text-align: center;
+      min-height: 118px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .stat-card h3 {
+      color: var(--rose-deep);
+      font-size: clamp(1.65rem, 3vw, 2.6rem);
+      font-weight: 900;
+      margin: 0;
+    }
+
+    .stat-card p { margin: 4px 0 0; font-size: .85rem; color: #7f5365; font-weight: 700; }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .counter-box {
+      background: linear-gradient(135deg, #e99ab5, #c86b85);
+      color: white;
+      border-radius: 18px;
+      padding: 14px 8px;
+      text-align: center;
+      box-shadow: 0 10px 22px rgba(159,76,105,.18);
+    }
+
+    .counter-box h3 { font-size: 1.45rem; font-weight: 900; margin: 0; }
+    .counter-box p { margin: 2px 0 0; font-size: .76rem; }
+
+    .memory-timeline {
+      display: grid;
+      gap: 10px;
+      position: relative;
+      padding-left: 18px;
+    }
+
+    .memory-timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 8px;
+      bottom: 8px;
+      width: 4px;
+      border-radius: 999px;
+      background: linear-gradient(var(--rose-light), var(--rose), var(--rose-light));
+    }
+
+    .memory-card { position: relative; padding: 13px 16px; }
+    .memory-card::before { content: '📍'; position: absolute; left: -34px; top: 10px; }
+
+    .map-frame {
+      width: 100%;
+      height: 230px;
+      border: 0;
+      border-radius: 20px;
+      box-shadow: 0 12px 26px rgba(159,76,105,.14);
+      background: #fff8f2;
+    }
+
+    .map-card {
+      background: rgba(255,255,255,.9);
+      border: 2px solid rgba(217,111,145,.18);
+      border-radius: 24px;
+      box-shadow: 0 12px 28px rgba(159,76,105,.13);
+      padding: 14px;
+      height: 100%;
+    }
+
+    .map-card h4 {
+      color: var(--rose-deep);
+      font-size: .95rem;
+      font-weight: 800;
+      margin: 10px 0 4px;
+    }
+
+    .map-card p {
+      color: #755060;
+      font-size: .82rem;
+      margin: 0 0 8px;
+    }
+
+    .picture-memory {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      border-radius: 20px;
+      border: 8px solid white;
+      box-shadow: 0 12px 26px rgba(159,76,105,.14);
+    }
+
+    .future-card {
+      text-align: center;
+      min-height: 126px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .secret-card {
+      max-width: 780px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .coupon {
+      background: #fff8f2;
+      border: 2px dashed var(--rose-deep);
+      border-radius: 16px;
+      padding: 13px;
+      text-align: center;
+      font-weight: 800;
+      color: var(--rose-deep);
+      font-size: .88rem;
+    }
+
+    .final-quote {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.5rem, 5vw, 4.3rem);
+      color: var(--rose-deep);
+      text-align: center;
+      line-height: 1;
+    }
+
+    .bottom-controls {
+      height: 78px;
+      padding: 8px 16px 16px;
+    }
+
+    .controls-inner {
+      width: min(1240px, 96vw);
+      height: 100%;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-outline-love {
+      border: 2px solid rgba(159,76,105,.34);
+      color: var(--rose-deep);
+      background: rgba(255,255,255,.9);
+      border-radius: 999px;
+      padding: 10px 24px;
+      font-weight: 800;
+      transition: .25s;
+    }
+
+    .btn-outline-love:hover {
+      background: #fdecef;
+      color: var(--rose-deep);
+      transform: translateY(-2px);
+    }
+
+    .page-number {
+      color: var(--rose-deep);
+      font-weight: 900;
+      background: rgba(255,255,255,.88);
+      border: 2px solid rgba(217,111,145,.18);
+      border-radius: 999px;
+      padding: 9px 18px;
+      white-space: nowrap;
+    }
+
+    .floating-petal {
+      position: fixed;
+      bottom: -24px;
+      animation: floatUp 8s linear infinite;
+      z-index: 0;
+      pointer-events: none;
+      opacity: .7;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      18% { opacity: .75; }
+      100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Final surprise letter after YES OF COURSE */
+    .oops-transition,
+    .personal-letter-box {
+      display: none;
+      animation: softAppear .7s ease forwards;
+    }
+
+    .oops-transition.show,
+    .personal-letter-box.show {
+      display: block;
+    }
+
+    .oops-transition {
+      padding: 34px 20px;
+      text-align: center;
+    }
+
+    .oops-transition h2 {
+      font-family: 'Great Vibes', cursive;
+      color: var(--rose-deep);
+      font-size: clamp(3rem, 6vw, 5rem);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .personal-letter-box {
+      background:
+        radial-gradient(circle at 10% 10%, rgba(255,228,236,.92), transparent 34%),
+        linear-gradient(135deg, #fffdf9, #fff1f5);
+      border: 2px solid rgba(217,111,145,.22);
+      border-radius: 26px;
+      box-shadow: 0 16px 34px rgba(159,76,105,.16);
+      padding: 26px;
+      text-align: left;
+      max-height: 520px;
+      overflow-y: auto;
+    }
+
+    .personal-letter-box h3 {
+      font-family: 'Great Vibes', cursive;
+      color: var(--rose-deep);
+      font-size: clamp(2.7rem, 5vw, 4.2rem);
+      line-height: 1;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .personal-letter-box p {
+      color: #71485a;
+      font-size: 1rem;
+      line-height: 1.75;
+      margin-bottom: 14px;
+    }
+
+    @keyframes softAppear {
+      from { opacity: 0; transform: translateY(14px) scale(.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+
+    /* Full-screen final surprise pages */
+    body.surprise-mode .book-stage,
+    body.surprise-mode .bottom-controls,
+    body.final-letter-mode .book-stage,
+    body.final-letter-mode .bottom-controls {
+      display: none !important;
+    }
+
+    .full-surprise-page,
+    .final-letter-page {
+      display: none;
+      min-height: 100dvh;
+      width: 100%;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 10% 12%, rgba(255,228,236,.95), transparent 32%),
+        radial-gradient(circle at 90% 18%, rgba(255,250,247,.95), transparent 35%),
+        linear-gradient(135deg, #fffaf7, #ffe4ec, #f5c7d4);
+    }
+
+    .final-letter-page {
+      align-items: flex-start;
+      padding: 32px 16px;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    body.surprise-mode .full-surprise-page,
+    body.final-letter-mode .final-letter-page {
+      display: flex;
+      animation: softAppear .7s ease forwards;
+    }
+
+    .oops-full-card {
+      text-align: center;
+      background: rgba(255,255,255,.88);
+      border: 3px solid rgba(255,255,255,.96);
+      border-radius: 34px;
+      padding: 56px 44px;
+      box-shadow: 0 28px 80px rgba(159,76,105,.24);
+      max-width: 760px;
+    }
+
+    .oops-full-card h1 {
+      font-family: 'Great Vibes', cursive;
+      color: var(--rose-deep);
+      font-size: clamp(3.6rem, 9vw, 7rem);
+      line-height: .95;
+      margin-bottom: 18px;
+    }
+
+    .oops-full-card p {
+      color: #71485a;
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .letter-paper {
+      width: min(940px, 94vw);
+      min-height: calc(100dvh - 64px);
+      overflow: visible;
+      background:
+        linear-gradient(rgba(255,255,255,.94), rgba(255,255,255,.94)),
+        repeating-linear-gradient(#fffdf9 0 34px, #ffeef3 35px 36px);
+      border: 4px solid rgba(255,255,255,.98);
+      border-radius: 28px;
+      box-shadow: 0 30px 85px rgba(91,52,68,.28);
+      padding: clamp(34px, 6vw, 72px);
+      color: #5b3444;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .letter-paper::before {
+      content: '';
+      position: absolute;
+      inset: 18px;
+      border: 2px solid rgba(212,165,78,.42);
+      border-radius: 22px;
+      pointer-events: none;
+    }
+
+    .letter-paper h1 {
+      position: relative;
+      z-index: 1;
+      font-family: 'Great Vibes', cursive;
+      color: var(--rose-deep);
+      font-size: clamp(3.2rem, 7vw, 5.6rem);
+      text-align: center;
+      line-height: .95;
+      margin: 0 0 34px;
+    }
+
+    .letter-paper p {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1rem, 2.1vw, 1.22rem);
+      line-height: 1.95;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .letter-signature {
+      text-align: right;
+      font-weight: 800;
+      color: var(--rose-deep);
+      margin-top: 34px;
+    }
+
+
+    /* Targeted fixes only: Page 2 and Page 4 readability */
+    .compact-title {
+      font-size: clamp(2.05rem, 3.8vw, 3.65rem) !important;
+      line-height: .98 !important;
+      margin: 6px 0 12px !important;
+    }
+
+    .page-2 .spread-grid,
+    .page-4 .spread-grid {
+      gap: 34px;
+      align-items: center;
+    }
+
+    .page-2 .page-subtitle,
+    .page-4 .page-subtitle {
+      margin-bottom: 14px;
+      line-height: 1.55;
+      font-size: .9rem;
+    }
+
+    .page-2 .chapter-list {
+      gap: 8px;
+    }
+
+    .page-2 .chapter-item {
+      padding: 11px 14px;
+      border-radius: 20px;
+    }
+
+    .page-2 .chapter-item h4 {
+      font-size: .9rem;
+      margin-bottom: 2px;
+    }
+
+    .page-2 .chapter-item p {
+      font-size: .78rem;
+      line-height: 1.35;
+    }
+
+    .page-2 .story-photo {
+      height: min(430px, 56vh);
+      object-fit: cover;
+    }
+
+    .page-4 .letter-photo {
+      height: min(430px, 56vh);
+      object-fit: cover;
+    }
+
+    .page-4 .note-card {
+      padding: 16px 18px;
+    }
+
+    .page-4 .note-card h4 {
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+    }
+
+    .page-4 .typewriter-box {
+      min-height: 0;
+      max-height: none;
+      overflow: visible;
+      font-size: .86rem;
+      line-height: 1.55;
+    }
+
+    .page-4 .btn-outline-love {
+      padding: 8px 18px;
+      font-size: .9rem;
+      margin-top: 10px !important;
+    }
+
+    .page-4 .right-page {
+      justify-content: center;
+    }
+
+
+    /* Book-like page flip animation */
+    .book-spread.flipping::after {
+      content: '';
+      position: absolute;
+      top: 28px;
+      bottom: 28px;
+      left: 50%;
+      width: calc(50% - 38px);
+      border-radius: 0 28px 28px 0;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,.22), rgba(255,253,248,.96) 24%, rgba(255,228,236,.92));
+      box-shadow: -18px 0 30px rgba(95,62,45,.14);
+      transform-origin: left center;
+      z-index: 10;
+      pointer-events: none;
+      animation: flipSheet .72s cubic-bezier(.2,.75,.25,1);
+    }
+
+    @keyframes flipSheet {
+      0% {
+        transform: perspective(1200px) rotateY(0deg);
+        opacity: .95;
+      }
+      55% {
+        opacity: .95;
+      }
+      100% {
+        transform: perspective(1200px) rotateY(-176deg);
+        opacity: 0;
+      }
+    }
+
+    .book-page.active {
+      animation: pageFlipIn .72s cubic-bezier(.2,.75,.25,1);
+      transform-origin: left center;
+    }
+
+    @keyframes pageFlipIn {
+      0% {
+        opacity: 0;
+        transform: perspective(1200px) rotateY(-14deg) translateX(18px);
+        filter: blur(.8px);
+      }
+      55% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 1;
+        transform: perspective(1200px) rotateY(0deg) translateX(0);
+        filter: blur(0);
+      }
+    }
+
+    /* Page 5 soundtrack: no scroll, everything fits */
+    .page-5 {
+      overflow: hidden !important;
+    }
+
+    .page-5 .spread-grid {
+      height: 100%;
+      align-items: center;
+      gap: 34px;
+    }
+
+    .page-5 .left-page,
+    .page-5 .right-page {
+      overflow: hidden;
+      justify-content: center;
+    }
+
+    .page-5 .page-title {
+      font-size: clamp(2.25rem, 4vw, 3.9rem);
+      line-height: .98;
+      margin-bottom: 12px;
+    }
+
+    .page-5 .page-subtitle {
+      font-size: .88rem;
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+
+    .page-5 .song-list {
+      gap: 10px;
+    }
+
+    .page-5 .song-card {
+      min-height: 92px;
+      padding: 12px;
+      border-radius: 20px;
+    }
+
+    .page-5 .song-card h4 {
+      font-size: .88rem;
+      margin-bottom: 4px;
+    }
+
+    .page-5 .song-card p {
+      font-size: .78rem;
+    }
+
+    .page-5 .spotify-box {
+      height: 100% !important;
+      padding: 16px;
+      justify-content: center !important;
+      overflow: hidden;
+    }
+
+    .page-5 .spotify-box h4 {
+      font-size: 1.1rem;
+      margin-bottom: 4px !important;
+    }
+
+    .page-5 .spotify-box .page-subtitle {
+      margin-bottom: 10px !important;
+    }
+
+    .page-5 .spotify-box iframe {
+      width: 100%;
+      height: 520px !important;
+      min-height: 520px !important;
+      border-radius: 18px;
+      border: 0 !important;
+      display: block;
+    }
+
+
+    /* Page 2 clickable romantic chapter popups */
+    .page-2 .chapter-item {
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+
+    .page-2 .chapter-item::after {
+      content: 'Click to open 💌';
+      position: absolute;
+      right: 14px;
+      bottom: 8px;
+      font-size: .68rem;
+      font-weight: 800;
+      color: rgba(159,76,105,.56);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: .25s ease;
+    }
+
+    .page-2 .chapter-item:hover {
+      transform: translateY(-4px) scale(1.015);
+      box-shadow: 0 18px 34px rgba(159,76,105,.18);
+      border-color: rgba(217,111,145,.38);
+    }
+
+    .page-2 .chapter-item:hover::after {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+
+    /* Page 3 clickable scrapbook memories */
+    .polaroid {
+      cursor: pointer;
+      position: relative;
+    }
+
+    .polaroid::after {
+      content: 'Open memory 💌';
+      position: absolute;
+      left: 50%;
+      bottom: 44px;
+      transform: translateX(-50%) translateY(8px);
+      background: rgba(255,255,255,.94);
+      color: var(--rose-deep);
+      border: 1px solid rgba(217,111,145,.22);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: .68rem;
+      font-weight: 900;
+      white-space: nowrap;
+      opacity: 0;
+      transition: .25s ease;
+      box-shadow: 0 8px 18px rgba(159,76,105,.14);
+      pointer-events: none;
+    }
+
+    .polaroid:hover::after {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+
+    /* Page 5 clickable song stories */
+    .page-5 .song-card {
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+
+    .page-5 .song-card::after {
+      content: 'Read why 💌';
+      position: absolute;
+      right: 12px;
+      bottom: 8px;
+      font-size: .68rem;
+      font-weight: 900;
+      color: rgba(159,76,105,.56);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: .25s ease;
+    }
+
+    .page-5 .song-card:hover {
+      transform: translateY(-4px) scale(1.015);
+      box-shadow: 0 18px 34px rgba(159,76,105,.18);
+      border-color: rgba(217,111,145,.38);
+    }
+
+    .page-5 .song-card:hover::after {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .love-modal-card.no-photo .love-modal-content {
+      grid-template-columns: 1fr;
+    }
+
+    .love-modal-card.no-photo .love-modal-photo-wrap {
+      display: none;
+    }
+
+    .love-modal-card.no-photo {
+      width: min(94vw, 820px);
+      padding-top: 42px;
+    }
+
+    .love-modal-card.no-photo .love-modal-title {
+      margin-bottom: 22px;
+    }
+
+    .love-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(91,52,68,.42);
+      backdrop-filter: blur(8px);
+    }
+
+    .love-modal.show {
+      display: flex;
+      animation: fadeLoveModal .25s ease forwards;
+    }
+
+    @keyframes fadeLoveModal {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .love-modal-card {
+      width: min(94vw, 880px);
+      max-height: min(88vh, 700px);
+      overflow-y: auto;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255,228,236,.95), transparent 34%),
+        linear-gradient(135deg, #fffdf9, #fff1f5);
+      border: 4px solid rgba(255,255,255,.96);
+      border-radius: 34px;
+      box-shadow: 0 34px 90px rgba(91,52,68,.36);
+      padding: 34px 40px 34px;
+      position: relative;
+      transform: scale(.74);
+      animation: growLoveCard .32s cubic-bezier(.2,.85,.2,1.2) forwards;
+    }
+
+    @keyframes growLoveCard {
+      to { transform: scale(1); }
+    }
+
+    .love-modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 2px solid rgba(159,76,105,.2);
+      background: rgba(255,255,255,.88);
+      color: var(--rose-deep);
+      font-weight: 900;
+      font-size: 1.2rem;
+      line-height: 1;
+      transition: .2s ease;
+    }
+
+    .love-modal-close:hover {
+      background: #fdecef;
+      transform: rotate(8deg) scale(1.04);
+    }
+
+    .love-modal-kicker {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: .75rem;
+      font-weight: 900;
+      margin-bottom: 24px;
+      display: block;
+    }
+
+    .love-modal-title {
+      font-family: 'Great Vibes', cursive;
+      color: var(--rose-deep);
+      font-size: clamp(2.7rem, 5.4vw, 4.35rem);
+      line-height: 1.12;
+      margin: 0 48px 18px 0;
+    }
+
+    .love-modal-content {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 26px;
+      align-items: start;
+    }
+
+    .love-modal-photo-wrap {
+      background: white;
+      border-radius: 24px;
+      padding: 10px;
+      box-shadow: 0 18px 36px rgba(159,76,105,.18);
+      transform: rotate(-1.2deg);
+    }
+
+    .love-modal-photo {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      border-radius: 18px;
+      display: block;
+      background: #f7d6e0;
+    }
+
+    .love-modal-photo-caption {
+      text-align: center;
+      font-weight: 800;
+      color: var(--rose-deep);
+      font-size: .82rem;
+      margin-top: 10px;
+    }
+
+    .love-modal-text {
+      color: #71485a;
+      font-size: .96rem;
+      line-height: 1.68;
+      white-space: pre-line;
+      margin: 0;
+    }
+
+    @media (max-width: 576px) {
+      .love-modal-card {
+        padding: 28px 24px 26px;
+        border-radius: 28px;
+      }
+      .love-modal-kicker {
+        margin-bottom: 18px;
+        letter-spacing: 2px;
+      }
+      .love-modal-title {
+        font-size: 3.05rem;
+        line-height: 1.08;
+      }
+      .love-modal-content {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+      .love-modal-photo {
+        height: 260px;
+      }
+      .love-modal-text {
+        font-size: .93rem;
+        line-height: 1.55;
+      }
+    }
+
+    @media (max-width: 992px) {
+      body { overflow-y: auto; }
+      .book-stage { height: auto; min-height: calc(100vh - 78px); }
+      .book-spread { height: auto; min-height: 720px; padding: 22px; overflow: visible; }
+      .spread-grid { grid-template-columns: 1fr; gap: 22px; }
+      .book-spread::before { display: none; }
+      .hero-photo,.story-photo,.letter-photo { height: 330px; }
+      .gallery-grid { grid-template-columns: repeat(2,1fr); }
+      .polaroid img { height: 170px; }
+      .typewriter-box { max-height: none; }
+      .bottom-controls { height: auto; }
+    }
+
+    @media (max-width: 576px) {
+      .closed-book { height: min(88vh, 660px); }
+      .cover-title { font-size: 3.3rem; }
+      .cover-photo { width: 140px; height: 165px; }
+      .book-spread { border-radius: 24px; padding: 18px; }
+      .gallery-grid,.song-list,.stats-grid,.future-grid,.coupon-grid { grid-template-columns: 1fr; }
+      .countdown-grid { grid-template-columns: repeat(2,1fr); }
+      .controls-inner { justify-content: center; }
+      .page-number { order: -1; width: 100%; text-align: center; }
+    }
+
+
+    /* FIX: make the final letter page truly scrollable */
+    body.final-letter-mode {
+      height: auto !important;
+      min-height: 100dvh !important;
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+    }
+
+    body.final-letter-mode .final-letter-page {
+      display: block !important;
+      height: auto !important;
+      min-height: 100dvh !important;
+      overflow: visible !important;
+      padding: 28px 14px 48px !important;
+    }
+
+    body.final-letter-mode .letter-paper {
+      margin: 0 auto !important;
+      min-height: auto !important;
+      height: auto !important;
+      max-height: none !important;
+      overflow: visible !important;
+      justify-content: flex-start !important;
+      padding: clamp(30px, 5vw, 64px) !important;
+    }
+
+    @media (max-width: 576px) {
+      body.final-letter-mode .final-letter-page {
+        padding: 18px 10px 42px !important;
+      }
+      body.final-letter-mode .letter-paper {
+        width: 96vw !important;
+        border-radius: 22px !important;
+        padding: 30px 22px !important;
+      }
+      body.final-letter-mode .letter-paper h1 {
+        font-size: 3.15rem !important;
+      }
+      body.final-letter-mode .letter-paper p {
+        font-size: .98rem !important;
+        line-height: 1.75 !important;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <section class="cover-screen" id="coverScreen">
+    <div class="closed-book" onclick="openBook()">
+      <div class="cover-flowers"></div>
+      <div class="cover-content">
+        <div class="cover-kicker">Volume I • The Year I Fell For You</div>
+        <h1 class="cover-title">Our Love<br>Story</h1>
+        <img class="cover-photo" src="1.JPG" alt="Cover Photo">
+        <p class="cover-names">EJ ❤️ SHELLA</p>
+        <h3>First Anniversary Edition</h3>
+        <p class="cover-text">A little book of memories, smiles, soft moments, and one very lucky boyfriend.</p>
+        <button class="open-book-btn" type="button">Open Our Book 💌</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="book-stage">
+    <div class="book-spread">
+
+      <section class="book-page active">
+        <div class="spread-grid">
+          <div class="left-page"><img class="hero-photo" src="2.JPG" alt="Main Photo"></div>
+          <div class="right-page">
+            <div class="page-kicker">Book Cover</div>
+            <h1 class="page-title">To The Girl Who Changed My Life</h1>
+            <p class="page-subtitle">June 3, 2025 — June 3, 2026</p>
+            <div class="romantic-card">
+              <p class="mini-note fs-5">This is not just a website. This is our little anniversary book made with love, effort, and a tiny bit of dramatic boyfriend energy.</p>
+              <p class="mini-note">One year of laughter. One year of memories. One year of choosing each other. I would choose you again in every version of my life.</p>
+              <button class="btn btn-love" onclick="nextPage()">Start Reading ❤️</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="book-page page-2">
+        <div class="spread-grid">
+          <div class="left-page">
+            <div class="page-kicker">Chapter 1</div>
+            <h2 class="page-title compact-title">How You Became My Favorite Notification</h2>
+            <p class="page-subtitle">Every love story starts somewhere, and ours became my favorite chapter.</p>
+            <div class="chapter-list">
+              <div class="chapter-item" onclick="openLoveChapter('beginning')"><div class="chapter-icon">🌷</div><div><h4>The Beginning</h4><p>It started simple, then talking to you became the best part of my day.</p></div></div>
+              <div class="chapter-item" onclick="openLoveChapter('closer')"><div class="chapter-icon">☕</div><div><h4>Getting Closer</h4><p>Somewhere between jokes and stories, you became my comfort person.</p></div></div>
+              <div class="chapter-item" onclick="openLoveChapter('us')"><div class="chapter-icon">❤️</div><div><h4>Becoming Us</h4><p>The day we became official, my life gained a new favorite chapter.</p></div></div>
+              <div class="chapter-item" onclick="openLoveChapter('year')"><div class="chapter-icon">✨</div><div><h4>One Amazing Year</h4><p>365 days later, I still choose you. Spoiler alert: I always will.</p></div></div>
+            </div>
+          </div>
+          <div class="right-page"><img class="story-photo" src="7.JPG" alt="Story Photo"></div>
+        </div>
+      </section>
+
+      <section class="book-page">
+        <div class="gallery-page-head">
+          <div class="page-kicker">Chapter 2</div>
+          <h2 class="page-title center-title">Evidence That We Are Cute</h2>
+          <p class="page-subtitle mb-2">Same-size scrapbook photos. Replace these links with your real pictures later.</p>
+        </div>
+        <div class="gallery-grid">
+          <div class="polaroid" onclick="openMemoryPhoto('photo1')"><img src="8.jpg" alt="Memory 1"><div class="polaroid-caption">First Favorite Photo ❤️</div></div>
+          <div class="polaroid" onclick="openMemoryPhoto('photo2')"><img src="9.jpg" alt="Memory 2"><div class="polaroid-caption">A Day I Remember 🌷</div></div>
+          <div class="polaroid" onclick="openMemoryPhoto('photo3')"><img src="10.jpg" alt="Memory 3"><div class="polaroid-caption">Certified Cute Moment ✨</div></div>
+          <div class="polaroid" onclick="openMemoryPhoto('photo4')"><img src="11.jpg" alt="Memory 4"><div class="polaroid-caption">My Favorite Smile 💗</div></div>
+          <div class="polaroid" onclick="openMemoryPhoto('photo5')"><img src="12.jpg" alt="Memory 5"><div class="polaroid-caption">This Day Was Special 💌</div></div>
+          <div class="polaroid" onclick="openMemoryPhoto('photo6')"><img src="13.jpg" alt="Memory 6"><div class="polaroid-caption">More Memories With You 🌸</div></div>
+        </div>
+      </section>
+
+      <section class="book-page page-4">
+        <div class="spread-grid">
+          <div class="left-page"><img class="letter-photo" src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=900&q=80" alt="Letter Photo"></div>
+          <div class="right-page">
+            <div class="page-kicker">Chapter 3</div>
+            <h2 class="page-title compact-title">A Letter Written Just For You</h2>
+            <p class="page-subtitle">A message that appears slowly, because you deserve the dramatic effect.</p>
+            <div class="note-card">
+              <h4 class="fw-bold" style="color: var(--rose-deep);">Dear Love,</h4>
+              <div id="typedLetter" class="typewriter-box typewriter-cursor"></div>
+              <button class="btn btn-outline-love mt-3" onclick="restartLetter()">Replay Letter 💌</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="book-page page-5">
+        <div class="spread-grid">
+          <div class="left-page">
+            <div class="page-kicker">Chapter 4</div>
+            <h2 class="page-title">The Soundtrack Of Us</h2>
+            <p class="page-subtitle">Because every main character couple needs background music.</p>
+            <div class="song-list">
+              <div class="song-card" onclick="openSongStory('iris')"><h4>🎵 Our Song</h4><p>Iris</p></div>
+              <div class="song-card" onclick="openSongStory('lover')"><h4>🎵 Her Vibe</h4><p>Lover</p></div>
+              <div class="song-card" onclick="openSongStory('japaneseDenim')"><h4>🎵 Date Mood</h4><p>Japanese Denim</p></div>
+              <div class="song-card" onclick="openSongStory('palagi')"><h4>🎵 Anniversary Song</h4><p>Palagi</p></div>
+            </div>
+          </div>
+          <div class="right-page">
+            <div class="romantic-card spotify-box h-100 d-flex flex-column justify-content-center">
+              <h4 class="fw-bold mb-2" style="color: var(--rose-deep);">🎧 The Soundtrack Of Our First Year</h4>
+              <p class="page-subtitle mb-3">These songs became part of our story.</p>
+              <iframe style="border-radius:18px" src="https://open.spotify.com/embed/playlist/1WRQQ5ZHsFjBM7lYLtgIrx" width="100%" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="book-page">
+        <div class="spread-grid">
+          <div class="left-page">
+            <div class="page-kicker">Chapter 5</div>
+            <h2 class="page-title">The Love Statistics Department</h2>
+            <p class="page-subtitle">Very scientific. Extremely accurate. Reviewed by my heart.</p>
+            <div class="stats-grid">
+              <div class="stat-card"><h3 id="totalDays">0</h3><p>Days I Got To Love You ❤️</p></div>
+              <div class="stat-card"><h3>∞</h3><p>Times You Made Me Smile 😊</p></div>
+              <div class="stat-card"><h3>1</h3><p>Safe Place Found 🤍</p></div>
+              <div class="stat-card"><h3>1</h3><p>Person I Want In My Future 💍</p></div>
+            </div>
+          </div>
+          <div class="right-page">
+            <h3 class="fw-bold text-center mb-3" style="color: var(--rose-deep);">Every Second With You Matters ❤️</h3>
+
+            <div class="romantic-card mb-3">
+              <p class="mini-note text-center mb-0">
+                People say a year is only <strong>365 days</strong>.<br><br>
+                But for me, it was
+                <strong>365 days of loving you,</strong><br>
+                <strong>missing you,</strong><br>
+                <strong>choosing you,</strong><br>
+                and being grateful that you exist. ❤️
+              </p>
+            </div>
+
+            <div class="countdown-grid">
+              <div class="counter-box"><h3 id="years">0</h3><p>Years</p></div>
+              <div class="counter-box"><h3 id="months">0</h3><p>Months</p></div>
+              <div class="counter-box"><h3 id="days">0</h3><p>Days</p></div>
+              <div class="counter-box"><h3 id="hours">0</h3><p>Hours</p></div>
+              <div class="counter-box"><h3 id="minutes">0</h3><p>Minutes</p></div>
+              <div class="counter-box"><h3 id="seconds">0</h3><p>Seconds</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="book-page">
+        <div class="gallery-page-head">
+          <div class="page-kicker">Chapter 6</div>
+          <h2 class="page-title center-title">Our Little Memory Map</h2>
+          <p class="page-subtitle mb-2">The places that became part of our story, and the places still waiting for us.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="map-card">
+            <iframe class="map-frame"
+              src="https://www.google.com/maps?q=14.603176,120.988866&z=17&output=embed"
+              loading="lazy"
+              allowfullscreen>
+            </iframe>
+            <h4>📍 First Meeting</h4>
+            <p>Morayta / R. Papa Street — where our story started quietly.</p>
+          </div>
+
+          <div class="map-card">
+            <iframe class="map-frame"
+              src="https://www.google.com/maps?q=920%20Loyola%20St%20Sampaloc%20Manila&z=17&output=embed"
+              loading="lazy"
+              allowfullscreen>
+            </iframe>
+            <h4>📍 First Date</h4>
+            <p>Near Don Robert's / 920 Loyola St — the place where things felt special.</p>
+          </div>
+
+          <div class="map-card">
+            <img class="picture-memory"
+              src="12.jpg"
+              alt="First Picture Together">
+            <h4>📸 First Bulacan Mo</h4>
+            <p>.</p>
+          </div>
+
+          <div class="map-card">
+            <iframe class="map-frame"
+              src="https://www.google.com/maps?q=Lokasyon%20Manila%20Sampaloc&z=17&output=embed"
+              loading="lazy"
+              allowfullscreen>
+            </iframe>
+            <h4>🍽️ Favorite Food Place</h4>
+            <p>Lokasyon Manila, Sampaloc — good food, better company.</p>
+          </div>
+
+          <div class="map-card">
+            <iframe class="map-frame"
+              src="https://www.google.com/maps?q=romantic%20date%20spots%20Manila&z=12&output=embed"
+              loading="lazy"
+              allowfullscreen>
+            </iframe>
+            <h4>🌏 Next Destinations</h4>
+            <p>So many places waiting for us — cafés, parks, museums, and new memories.</p>
+          </div>
+
+          <div class="map-card">
+            <iframe class="map-frame"
+              src="https://www.google.com/maps?q=Manila%20date%20places&z=12&output=embed"
+              loading="lazy"
+              allowfullscreen>
+            </iframe>
+            <h4>✨ Future Adventures</h4>
+            <p>More pins, more photos, more chapters of us.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="book-page">
+        <div class="spread-grid">
+          <div class="left-page">
+            <div class="page-kicker">Chapter 7</div>
+            <h2 class="page-title">The Sequel Looks Promising</h2>
+            <p class="page-subtitle">The best part? This is only Volume I.</p>
+            <div class="future-grid">
+              <div class="future-card"><h4>More Adventures</h4><p>More places to visit and memories to create.</p></div>
+              <div class="future-card"><h4>More Coffee Dates</h4><p>More simple days that become special with you.</p></div>
+              <div class="future-card"><h4>More Anniversaries</h4><p>One year down, and many more to celebrate.</p></div>
+              <div class="future-card"><h4>More Dreams</h4><p>More plans, more growth, more us.</p></div>
+            </div>
+          </div>
+          <div class="right-page d-flex align-items-center">
+            <div class="romantic-card text-center w-100">
+              <h3 class="fw-bold" style="color: var(--rose-deep);">One year down.</h3>
+              <p class="fs-4">A lifetime of memories to go.</p>
+              <p class="mini-note">Thank you for being my favorite person, my safe place, and my best chapter.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="book-page">
+        <div class="d-flex h-100 align-items-center justify-content-center">
+          <div class="secret-card">
+            <div class="page-kicker">Final Chapter</div>
+            <h2 class="page-title center-title">Secret Memory Box</h2>
+            <p class="page-subtitle text-center">Only the leading lady can unlock this.</p>
+            <div id="passwordBox">
+              <h4 class="fw-bold" style="color: var(--rose-deep);">What is our couple song? 🔒</h4>
+              <p>Hint: The answer is the title of our song.</p>
+              <input type="password" id="passwordInput" class="form-control form-control-lg text-center my-3" placeholder="Enter password">
+              <button onclick="checkPassword()" class="btn btn-love">Unlock</button>
+              <p id="wrongPassword" class="text-danger mt-3 d-none">Wrong password. Cute attempt though ❤️</p>
+            </div>
+            <div class="d-none" id="surpriseBox">
+              <h3 class="fw-bold" style="color: var(--rose-deep);">Congratulations, Love ❤️</h3>
+              <p class="fs-5">You unlocked the final chapter of our story.</p>
+              <p class="fs-5">Now, let's make a new memory together.</p>
+
+              <div class="romantic-card mt-4 text-start">
+                <h3 class="text-center mb-4" style="color: var(--rose-deep);">💌 Anniversary Date Invitation</h3>
+
+                <p><strong>📅 When:</strong> June 3, 2026</p>
+                <p><strong>📍 Where:</strong> Chat me </p>
+                <p><strong>🕒 Time:</strong> 10:00 a.m</p>
+                <p><strong>👗 Dress Code:</strong> Pretty as always ❤️</p>
+
+                <p><strong>🍽️ Plan:</strong></p>
+                <ul>
+                  <li>Lunch and Dinner Together</li>
+                  <li>Take cute pictures</li>
+                  <li>Hold hands like we own the world</li>
+                  <li>Create another memory for our next chapter</li>
+                  <li>Celebrate our first anniversary</li>
+                </ul>
+
+                <p class="mt-3">Your presence is required. Excuses are not accepted. You are the guest of honor.</p>
+
+                <p class="text-center fs-4 mt-4 fw-bold" style="color: var(--rose-deep);">Will you go on a date with me?</p>
+
+                <div class="text-center mt-3">
+                  <button class="btn btn-love me-2" onclick="acceptDate()">YES OF COURSE ❤️</button>
+                  <button class="btn btn-outline-love" onclick="rejectDate()">Maybe 🤭</button>
+                </div>
+
+                <div id="dateResponse" class="mt-4 text-center"></div>
+              </div>
+            </div>
+            <div class="final-quote mt-4">Out of all the people in the world, I am grateful it was you.</div>
+            <p class="fs-5 fw-bold mt-3" style="color: var(--rose-deep);">Made with love by EJ ❤️</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+
+  <section class="full-surprise-page" id="oopsFullPage">
+    <div class="oops-full-card">
+      <h1>Oops, there's more...</h1>
+      <p>Because before this story ends, there is one letter I want you to read. 💌</p>
+    </div>
+  </section>
+
+  <section class="final-letter-page" id="finalLetterPage">
+    <div class="letter-paper">
+      <h1>Happy Anniversary Baby!</h1>
+
+      <p>Hello Bubby,</p>
+
+      <p>Happy first anniversary, love. I made this little digital book because I wanted you to feel how special you are to me. Every page, every detail, and every small surprise here is a piece of my heart.</p>
+
+      <p> I know, sobrang dami nating pinagdaanan bago tayo dumating dito, sobrang daming toyong nilabas HAHAHAHA si toyo eh, know that, kahit anong mangyari, nandito ako, iintindihin ka sa mga araw na kahit sarili mo hindi mo na maintindihan, hindi ako magsasawang mahalin ka, parang yung kantang tumutugtog ngayon habang binabasa mo tong sulat ko, hindi man tayo palaging masaya, marami ring mga tampuhan and away, at the end of the day, it's you parin, kung baga kahit anong mangyari, ikaw at ikaw padin, narerealize natin na, hindi naman pala ikaw yung kalaban, kundi yung problema, yung misunderstanding, mga bagay na hindi naman natin ginusto. And now, unti-unti, we're getting there, I know malayo pa, pero step by step, lumalapit nadin tayo sa tahanan na pangarap nating makamtan. I love youu so muchh bubby, happy anniversary!
+
+</p>
+ <p>Mahal Kita, Palagi!</p>
+      <p class="letter-signature">Forever yours,<br>EJ ❤️</p>
+    </div>
+  </section>
+
+
+  <div class="love-modal" id="loveModal" onclick="closeLoveChapter(event)">
+    <div class="love-modal-card" onclick="event.stopPropagation()">
+      <button class="love-modal-close" type="button" onclick="closeLoveChapter()">×</button>
+      <div class="love-modal-kicker" id="loveModalKicker">Our Chapter</div>
+      <h2 class="love-modal-title" id="loveModalTitle">The Beginning</h2>
+      <div class="love-modal-content">
+        <div class="love-modal-photo-wrap">
+          <img class="love-modal-photo" id="loveModalPhoto" src="3.JPG" alt="Chapter Photo">
+          <div class="love-modal-photo-caption" id="loveModalCaption">A memory of us</div>
+        </div>
+        <p class="love-modal-text" id="loveModalText"></p>
+      </div>
+    </div>
+  </div>
+
+  <audio id="chapterMusic" preload="auto" loop playsinline></audio>
+
+  <div class="bottom-controls">
+    <div class="controls-inner">
+      <button class="btn btn-outline-love" onclick="prevPage()">← Previous</button>
+      <span class="page-number" id="pageNumber">Page 1 of 9</span>
+      <button class="btn btn-love" onclick="nextPage()">Next →</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    const pages = document.querySelectorAll('.book-page');
+    const pageNumber = document.getElementById('pageNumber');
+    const coverScreen = document.getElementById('coverScreen');
+    let currentPage = 0;
+    let letterStarted = false;
+    let typingTimer = null;
+
+    const letterText = `Thank you for making ordinary days feel special.\n\nThis first year with you has been full of laughter, comfort, cute memories, and moments I will always keep close to my heart.\n\nI may not be perfect, but I promise to keep choosing you, caring for you, and making you feel loved.\n\nHappy first anniversary, love. This is only the beginning of our story.`;
+
+    function openBook() {
+      coverScreen.classList.add('opening');
+      setTimeout(() => {
+        document.body.classList.add('book-opened');
+        showPage(0);
+      }, 900);
+    }
+
+    function showPage(index) {
+      if (index < 0 || index >= pages.length) return;
+
+      const bookSpread = document.querySelector('.book-spread');
+      bookSpread.classList.remove('flipping');
+      void bookSpread.offsetWidth;
+      bookSpread.classList.add('flipping');
+
+      setTimeout(() => {
+        pages[currentPage].classList.remove('active');
+        currentPage = index;
+        pages[currentPage].classList.add('active');
+        pageNumber.innerText = `Page ${currentPage + 1} of ${pages.length}`;
+        pages[currentPage].scrollTop = 0;
+        if (currentPage === 3 && !letterStarted) startLetter();
+      }, 170);
+
+      setTimeout(() => {
+        bookSpread.classList.remove('flipping');
+      }, 780);
+    }
+
+    function nextPage() {
+      if (currentPage < pages.length - 1) showPage(currentPage + 1);
+    }
+
+    function prevPage() {
+      if (currentPage > 0) showPage(currentPage - 1);
+    }
+
+    document.addEventListener('keydown', function(event) {
+      if (!document.body.classList.contains('book-opened')) return;
+      if (event.key === 'ArrowRight') nextPage();
+      if (event.key === 'ArrowLeft') prevPage();
+    });
+
+    function startLetter() {
+      letterStarted = true;
+      const target = document.getElementById('typedLetter');
+      target.textContent = '';
+      target.classList.add('typewriter-cursor');
+      let index = 0;
+      clearInterval(typingTimer);
+      typingTimer = setInterval(() => {
+        target.textContent += letterText.charAt(index);
+        index++;
+        if (index >= letterText.length) {
+          clearInterval(typingTimer);
+          target.classList.remove('typewriter-cursor');
+        }
+      }, 22);
+    }
+
+    function restartLetter() {
+      letterStarted = false;
+      startLetter();
+    }
+
+
+    const chapterMusic = document.getElementById('chapterMusic');
+    const loveModal = document.getElementById('loveModal');
+    const loveModalCard = document.querySelector('.love-modal-card');
+    const loveModalKicker = document.getElementById('loveModalKicker');
+    const loveModalTitle = document.getElementById('loveModalTitle');
+    const loveModalText = document.getElementById('loveModalText');
+    const loveModalPhoto = document.getElementById('loveModalPhoto');
+    const loveModalCaption = document.getElementById('loveModalCaption');
+
+    const loveChapters = {
+      beginning: {
+        kicker: 'The first little spark',
+        title: 'The Beginning',
+        image: '3.JPG',
+        caption: 'Where our story softly started 🌷',
+        text: `It started in the simplest way, but somehow it became one of the most important parts of my life.\n\nI still think about how everything slowly changed when you came into my days. Your messages became something I waited for, your stories became something I wanted to hear, and your presence became something that made everything feel lighter.\n\nI did not know back then that I was already walking into one of the best chapters of my life. I just knew that talking to you felt different, soft, easy, and special.`
+      },
+      closer: {
+        kicker: 'When comfort became love',
+        title: 'Getting Closer',
+        image: '4.JPG',
+        caption: 'When you became my comfort person ☕',
+        text: `Getting closer to you felt natural, like my heart already knew where it wanted to stay.\n\nSomewhere between our random conversations, jokes, updates, and little moments, you became my comfort person. You became the one I wanted to tell things to first, the one who could change my mood, and the one who made ordinary days feel warmer.\n\nThe more I knew you, the more I realized that you were not just someone special. You were becoming my favorite person.`
+      },
+      us: {
+        kicker: 'The day everything became ours',
+        title: 'Becoming Us',
+        image: '5.JPG',
+        caption: 'The day everything became ours ❤️',
+        text: `Becoming “us” is still one of my favorite memories.\n\nThat day, my life gained a new meaning. It was no longer just me admiring you from a distance or hoping for more. It became real. It became our story, our little world, our promise to choose each other.\n\nBeing your boyfriend has been one of the happiest roles in my life. I love being the person who gets to care for you, support you, annoy you a little, make you smile, and love you more every day.`
+      },
+      year: {
+        kicker: 'Volume I of forever',
+        title: 'One Amazing Year',
+        image: '6.JPG',
+        caption: 'One year down, more chapters to go ✨',
+        text: `One amazing year with you, and I still feel lucky every time I remember that I get to call you mine.\n\nThis year gave us memories, laughter, sweet moments, small challenges, and a love that kept growing. Thank you for staying, for understanding me, for making me happy, and for being the girl who made my life softer and better.\n\nHappy first anniversary, love. One year down, and I still choose you,  today, tomorrow, and in every chapter after this.`
+      }
+    };
+
+
+
+    const photoMemories = {
+      photo1: {
+        kicker: 'A photo I will always keep',
+        title: 'First Favorite Photo',
+        image: '8.jpg',
+        caption: '❤️',
+        text: `This will always be my favorite photo, not because it is perfect, but because of the memory it holds.
+
+It reminds me of the first time I met your family, a moment filled with so many emotions. I was nervous, excited, happy, and grateful all at the same time. I wanted to make a good impression, but more than that, I felt honored to finally meet the people who helped shape the person I love.
+
+Whenever I look at this picture, I remember how welcomed I felt, how much that day meant to me, and how it made everything feel a little more real. It was one of those moments that made me realize how special you are and how lucky I am to be part of your life.
+
+This photo is more than just a memory. It is a reminder of a day I will always treasure the day I met your family and carried home a heart full of emotions I will never forget.
+`
+      },
+      photo2: {
+        kicker: 'A day my heart remembers',
+        title: 'A Day I Remember',
+        image: '9.jpg',
+        caption: '🌷',
+        text: `Some days stay in our hearts not because of where we went, but because of who we shared them with.
+
+This is one of the memories I never want to forget, the first long trip we took together with your family. What could have been just another journey became something special because I got to experience it with you, share laughs along the way, and create memories with the people who mean the most to you.
+
+Thank you for making this trip so memorable. It will always be one of those moments I look back on with a smile, grateful that I was there with you.
+`
+      },
+      photo3: {
+        kicker: 'Proof that we are cute',
+        title: 'Certified Cute Moment',
+        image: '10.jpg',
+        caption: '✨',
+        text: `This is the kind of memory that makes me smile without even trying.
+
+I love the little moments we share, the random laughs, the silly jokes, and the way everything feels lighter whenever I'm with you. What makes this photo even more special is that this was one of those moments when you were proudly showing off the ring I gave you.
+
+I don't know what's cuter, the ring itself or the way your face lights up whenever you look at it. Seeing you so happy over something that came from me is a feeling I'll never get tired of.
+
+To anyone else, it might just look like a simple picture. But to me, it's a reminder of your smile, your excitement, and how adorable you looked while proudly showing it off. Moments like this are the ones I keep close to my heart.
+
+Just you, being your cute self, and that's more than enough to make this one of my favorite memories.
+`
+      },
+      photo4: {
+        kicker: 'The smile I love most',
+        title: 'My Favorite Smile',
+        image: '11.jpg',
+        caption: '💗',
+        text: `Your smile has a way of making everything feel okay.
+
+It is one of the little things about you that I will never get tired of. Seeing you happy makes me happy too, and I hope I can keep being one of the reasons behind that smile.
+
+I love your smile, but I love the person behind it even more.`
+      },
+      photo5: {
+        kicker: 'A moment that felt special',
+        title: 'This Day Was Special',
+        image: '12.jpg',
+        caption: '💌',
+        text: `This day will always have a special place in my heart because it was filled with so many firsts for us.
+
+It was our first trip together with my relatives in Bulacan, and it was also our first time swimming together. Looking back, it wasn't just about the destination or the activities we did, it was about getting to experience those moments with you by my side.
+
+I still remember how happy I felt seeing you bond with my family, laugh with everyone, and simply enjoy the day. It made me realize how much I love creating memories with you, especially the ones that feel so natural and genuine.
+
+What may seem like an ordinary trip to others became one of my favorite memories because it was another chapter of our story. Our first trip with my family, our first swim together, and a day filled with smiles, laughter, and moments I'll never forget.
+
+One day, we'll look back at memories like this and smile, knowing that we were building something beautiful one moment at a time.
+`
+      },
+      photo6: {
+        kicker: 'More memories waiting for us',
+        title: 'More Memories With You',
+        image: '13.jpg',
+        caption: '🌸',
+        text: `This is only one memory out of many, and that makes me excited for everything still waiting for us.
+
+More pictures, more dates, more random stories, more laughs, more firsts, more anniversaries, and more little moments that become special because we share them.
+
+I cannot wait to keep making memories with you, love.`
+      }
+    };
+
+
+    const songStories = {
+      iris: {
+        kicker: 'Our song',
+        title: 'Iris',
+        audio: 'iris.mp3',
+        text: `This is our song because it feels like the kind of love that is deep, honest, and impossible to explain in just simple words.
+
+Iris reminds me of wanting someone to truly know you, not just the happy parts, but even the quiet, soft, and vulnerable parts. That is how I feel with you. You became the person I want beside me when life feels heavy, and the person I want to share everything with when life feels beautiful.
+
+This song feels like us because loving you is not just a moment. It is something I feel deeply, something I choose, and something I never want to lose.`
+      },
+      lover: {
+        kicker: 'Her vibe',
+        title: 'Lover',
+        audio: 'lover.mp3',
+        text: `Lover is your vibe because you make love feel soft, warm, and safe.
+
+It reminds me of the kind of relationship that feels peaceful, the kind where simple moments become special because the right person is there. You have that sweet, comforting energy that makes everything around you feel lighter.
+
+This song fits you because being with you feels like home, like calm mornings, soft smiles, and the kind of love I want to keep choosing every day.`
+      },
+      japaneseDenim: {
+        kicker: 'Date mood',
+        title: 'Japanese Denim',
+        audio: 'japanese-denim.mp3',
+        text: `Japanese Denim is our date mood because it has that smooth, romantic, late-night feeling.
+
+It feels like slow walks, quiet conversations, good food, and moments where I just look at you and think, “I am really lucky.” It has that calm but special feeling, not too loud, not too dramatic, just intimate and real.
+
+This song reminds me of the kind of dates I love with you, simple, sweet, and unforgettable because I am with you.`
+      },
+      palagi: {
+        kicker: 'Anniversary song',
+        title: 'Palagi',
+        audio: 'palagi.mp3',
+        text: `Palagi is our anniversary song because it says what I want to promise you. I will keep choosing you.
+
+After one year, I still feel grateful for you, for your love, your patience, your smile, and every memory we have made together. This song fits our anniversary because it feels like a promise that love is not only for the easy days, but for every day.
+
+Palagi, ikaw. Palagi, tayo. One year down, and I still want more chapters with you.`
+      }
+    };
+
+    function playModalMusic(audioFile) {
+      chapterMusic.pause();
+      chapterMusic.currentTime = 0;
+      chapterMusic.src = audioFile || 'iris.mp3';
+      chapterMusic.volume = 0.45;
+      chapterMusic.load();
+
+      const playPromise = chapterMusic.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(() => {
+          console.log('Music did not play. Check the mp3 file name and make sure it is in the same folder as this HTML file.');
+        });
+      }
+    }
+
+    function openSongStory(songKey) {
+      const song = songStories[songKey];
+      if (!song) return;
+
+      loveModalCard.classList.add('no-photo');
+      loveModalKicker.textContent = song.kicker;
+      loveModalTitle.textContent = song.title;
+      loveModalText.textContent = song.text;
+      loveModal.classList.add('show');
+
+      playModalMusic(song.audio);
+    }
+
+    function openMemoryPhoto(memoryKey) {
+      loveModalCard.classList.remove('no-photo');
+      const memory = photoMemories[memoryKey];
+      if (!memory) return;
+
+      loveModalKicker.textContent = memory.kicker;
+      loveModalTitle.textContent = memory.title;
+      loveModalText.textContent = memory.text;
+      loveModalPhoto.src = memory.image;
+      loveModalPhoto.alt = memory.title + ' Photo';
+      loveModalCaption.textContent = memory.caption;
+      loveModal.classList.add('show');
+
+      playModalMusic('iris.mp3');
+    }
+
+    function openLoveChapter(chapterKey) {
+      loveModalCard.classList.remove('no-photo');
+      const chapter = loveChapters[chapterKey];
+      if (!chapter) return;
+
+      loveModalKicker.textContent = chapter.kicker;
+      loveModalTitle.textContent = chapter.title;
+      loveModalText.textContent = chapter.text;
+      loveModalPhoto.src = chapter.image;
+      loveModalPhoto.alt = chapter.title + ' Photo';
+      loveModalCaption.textContent = chapter.caption;
+      loveModal.classList.add('show');
+
+      playModalMusic('iris.mp3');
+    }
+
+    function closeLoveChapter(event) {
+      if (event && event.target !== loveModal) return;
+      loveModal.classList.remove('show');
+      loveModalCard.classList.remove('no-photo');
+      chapterMusic.pause();
+      chapterMusic.currentTime = 0;
+    }
+
+    loveModal.addEventListener('click', () => {
+      if (chapterMusic.paused && loveModal.classList.contains('show')) {
+        chapterMusic.play().catch(() => {});
+      }
+    });
+
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape' && loveModal.classList.contains('show')) closeLoveChapter();
+    });
+
+
+    const secretPassword = "iris";
+
+    function checkPassword() {
+      const input = document.getElementById("passwordInput").value.trim().toLowerCase();
+      const wrong = document.getElementById("wrongPassword");
+      const passwordBox = document.getElementById("passwordBox");
+      const surpriseBox = document.getElementById("surpriseBox");
+      if (input === secretPassword.toLowerCase()) {
+        passwordBox.classList.add("d-none");
+        surpriseBox.classList.remove("d-none");
+      } else {
+        wrong.classList.remove("d-none");
+      }
+    }
+
+    function acceptDate() {
+      const dateResponse = document.getElementById("dateResponse");
+
+      dateResponse.innerHTML = `
+        <h3 style="color: var(--rose-deep); font-weight: 800;">YAYYYYY ❤️</h3>
+        <p class="fs-5">Reservation confirmed.</p>
+        <p>I can't wait to spend this special day with you.</p>
+        <p class="fs-4">I love you ❤️</p>
+      `;
+
+      setTimeout(() => {
+        document.body.classList.add("surprise-mode");
+        document.body.classList.remove("final-letter-mode");
+        playModalMusic("palagi.mp3");
+      }, 5000);
+
+      setTimeout(() => {
+        document.body.classList.remove("surprise-mode");
+        document.body.classList.add("final-letter-mode");
+        window.scrollTo({ top: 0, behavior: "instant" });
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+        const finalLetterPage = document.getElementById("finalLetterPage");
+        if (finalLetterPage) finalLetterPage.scrollTop = 0;
+      }, 8000);
+    }
+
+    function rejectDate() {
+      document.body.classList.remove("surprise-mode");
+      document.body.classList.remove("final-letter-mode");
+      document.getElementById("dateResponse").innerHTML = `
+        <h3 style="color: var(--rose-deep); font-weight: 800;">Nice try 😂</h3>
+        <p>There is actually only one correct answer.</p>
+        <p class="fs-4">YES OF COURSE ❤️</p>
+      `;
+    }
+
+    function updateLoveCounter() {
+      const startDate = new Date("June 3, 2025 00:00:00").getTime();
+      const now = new Date().getTime();
+      const difference = now - startDate;
+      const second = 1000;
+      const minute = second * 60;
+      const hour = minute * 60;
+      const day = hour * 24;
+      const month = day * 30.4375;
+      const year = day * 365.25;
+      document.getElementById("years").innerText = Math.floor(difference / year);
+      document.getElementById("months").innerText = Math.floor((difference % year) / month);
+      document.getElementById("days").innerText = Math.floor((difference % month) / day);
+      document.getElementById("hours").innerText = Math.floor((difference % day) / hour);
+      document.getElementById("minutes").innerText = Math.floor((difference % hour) / minute);
+      document.getElementById("seconds").innerText = Math.floor((difference % minute) / second);
+      document.getElementById("totalDays").innerText = Math.floor(difference / day).toLocaleString();
+      document.getElementById("totalHours").innerText = Math.floor(difference / hour).toLocaleString();
+      document.getElementById("totalMinutes").innerText = Math.floor(difference / minute).toLocaleString();
+    }
+
+    setInterval(updateLoveCounter, 1000);
+    updateLoveCounter();
+
+    function createPetal() {
+      const petal = document.createElement("div");
+      petal.classList.add("floating-petal");
+      const icons = ["🌸", "🌷", "💗", "✨", "🤍"];
+      petal.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+      petal.style.left = Math.random() * 100 + "vw";
+      petal.style.fontSize = Math.random() * 17 + 13 + "px";
+      petal.style.animationDuration = Math.random() * 5 + 6 + "s";
+      document.body.appendChild(petal);
+      setTimeout(() => petal.remove(), 9000);
+    }
+
+    setInterval(createPetal, 750);
+  </script>
+</body>
+</html>
